@@ -19,20 +19,20 @@ def place_order(data: OrderIn, user: User = Depends(current_user), db: Session =
     wanted = Counter()
     for item in data.items:
         wanted[item.product_id] += item.quantity
-    order = Order(user_id=user.id, total_cents=0)
-    # Any error before commit rolls back every stock change when the session closes.
+    order = Order(user_id=user.id, total_rupees=0)
+   
     for product_id, quantity in sorted(wanted.items()):
-        # Check and decrement in one statement, so two buyers cannot oversell.
+        
         price = db.scalar(
             update(Product)
             .where(Product.id == product_id, Product.stock >= quantity)
             .values(stock=Product.stock - quantity)
-            .returning(Product.price_cents))
+            .returning(Product.price_rupees))
         if price is None:
             raise HTTPException(409, f"Product {product_id} is missing or out of stock")
         order.items.append(OrderItem(product_id=product_id, quantity=quantity,
-                                     unit_price_cents=price))
-        order.total_cents += price * quantity
+                                     unit_price_rupees=price))
+        order.total_rupees += price * quantity
     db.add(order)
     db.commit()
     log.info("Order %s placed by user %s", order.id, user.id)

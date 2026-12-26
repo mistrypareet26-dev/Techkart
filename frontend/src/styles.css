@@ -1,0 +1,73 @@
+:root { --bg:#eef3f1; --card:#fff; --ink:#123c36; --tag:#ffc43d; --line:#c5d5d0; }
+
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 68rem; padding: 1rem; background: var(--bg); color: var(--ink);
+  font: 1rem/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
+
+
+header, .row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+
+
+header { border-bottom: 3px solid var(--ink); }
+
+
+h1 { font-size: 2.6rem; font-weight: 800; margin: 0 0 .25rem; }
+
+
+main { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+
+
+.message { min-height: 1.5rem; font-weight: 600; }
+
+
+.grid { list-style: none; padding: 0; display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+
+
+.product { background: var(--card); border: 1px solid var(--line); padding: 1rem; }
+
+
+.product h3 { margin: 0 0 .75rem; overflow-wrap: anywhere; }
+
+
+.tag { display: inline-block; background: var(--tag); font-size: 1.5rem; font-weight: 800;
+  padding: .2rem .8rem .2rem 1.6rem; clip-path: polygon(1rem 0, 100% 0, 100% 100%, 1rem 100%, 0 50%); }
+
+
+button { font: inherit; font-weight: 600; cursor: pointer; background: var(--ink); color: #fff;
+  border: 2px solid var(--ink); border-radius: 4px; padding: .35rem .8rem; margin: .25rem .25rem .25rem 0; }
+
+
+
+button.plain { background: transparent; color: var(--ink); }
+
+
+
+button:disabled { opacity: .45; cursor: not-allowed; }
+
+
+label { display: block; margin-bottom: .5rem; }
+
+
+input { display: block; width: 100%; font: inherit; padding: .4rem; border: 1px solid var(--line); border-radius: 4px; }
+
+
+summary { cursor: pointer; font-weight: 600; margin: 1rem 0; }
+
+
+.order { border-top: 1px solid var(--line); padding: .75rem 0; }
+
+
+:focus-visible { outline: 3px solid var(--tag); outline-offset: 2px; }
+
+
+@media (max-width: 45rem) { main { grid-template-columns: 1fr; } }
+
+
+.login-page { max-width: 22rem; margin: 4rem auto; }
+
+.login-page .message { color: #c62828; }
+
+.cart-page { grid-column: 1 / -1; }
+
+main { display: block; }

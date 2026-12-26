@@ -3,3 +3,5 @@ uvicorn
 sqlalchemy>=2
 pyjwt
 python-multipart
+psycopg[binary]
+python-dotenv

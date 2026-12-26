@@ -11,6 +11,8 @@ from sqlalchemy.orm import Session
 from .database import get_db
 from .models import User
 
+
+
 SECRET = os.getenv("SECRET_KEY", "")
 if len(SECRET) < 32:
     raise RuntimeError("Set SECRET_KEY to at least 32 random characters")

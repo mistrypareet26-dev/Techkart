@@ -12,7 +12,7 @@ class UserIn(BaseModel):
 
 class ProductIn(BaseModel):
     name: str = Field(min_length=1, max_length=100)
-    price_cents: int = Field(gt=0, le=100_000_000)
+    price_rupees: int = Field(gt=0, le=100_000_000)
     stock: int = Field(ge=0, le=1_000_000)
 
 
@@ -32,11 +32,11 @@ class OrderIn(BaseModel):
 class ItemOut(Out):
     product_id: int
     quantity: int
-    unit_price_cents: int
+    unit_price_rupees: int
 
 
 class OrderOut(Out):
     id: int
     status: str
-    total_cents: int
+    total_rupees: int
     items: list[ItemOut]

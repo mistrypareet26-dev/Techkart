@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import User
 from ..schemas import UserIn
-from ..security import create_token, hash_password, verify_password
+from ..security import create_token, current_user, hash_password, verify_password
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -27,5 +27,9 @@ def register(data: UserIn, db: Session = Depends(get_db)):
 def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     user = db.scalar(select(User).where(User.email == form.username.lower()))
     if not user or not verify_password(form.password, user.password_hash):
-        raise HTTPException(401, "Wrong email or password")
+        raise HTTPException(401, "Wrong email or password. New here? Create an account.")
     return {"access_token": create_token(user.id), "token_type": "bearer"}
+
+@router.get("/me")
+def me(user: User = Depends(current_user)):
+    return {"email": user.email, "is_admin": user.is_admin}

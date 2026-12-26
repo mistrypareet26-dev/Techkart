@@ -18,7 +18,7 @@ async def lifespan(_):
     yield
 
 
-app = FastAPI(title="Shop API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Techkart API", version="1.0.0", lifespan=lifespan)
 for module in (auth, products, orders):
     app.include_router(module.router)
 
