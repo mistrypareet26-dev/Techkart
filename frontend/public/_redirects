@@ -1,5 +1,5 @@
-/auth/*      https://your-api.onrender.com/auth/:splat      200
-/products    https://your-api.onrender.com/products         200
-/products/*  https://your-api.onrender.com/products/:splat  200
-/orders      https://your-api.onrender.com/orders           200
-/orders/*    https://your-api.onrender.com/orders/:splat    200
+/auth/*      https://techkart-nilq.onrender.com/auth/:splat      200
+/products    https://techkart-nilq.onrender.com/products         200
+/products/*  https://techkart-nilq.onrender.com/products/:splat  200
+/orders      https://techkart-nilq.onrender.com/orders           200
+/orders/*    https://techkart-nilq.onrender.com/orders/:splat    200
