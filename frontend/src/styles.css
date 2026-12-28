@@ -71,3 +71,20 @@ summary { cursor: pointer; font-weight: 600; margin: 1rem 0; }
 .cart-page { grid-column: 1 / -1; }
 
 main { display: block; }
+
+.menu-toggle, .menu-close, .backdrop { display: none; }
+
+@media (max-width: 45rem) {
+  .menu-toggle { display: block; font-size: 1.4rem; }
+  .backdrop { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 10; }
+  header nav {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(75vw, 18rem);
+    display: flex; flex-direction: column; gap: .5rem; padding: 1rem;
+    background: var(--card); z-index: 20; overflow-y: auto;
+    transform: translateX(100%); visibility: hidden;
+    transition: transform .25s, visibility .25s;
+  }
+  header nav.open { transform: translateX(0); visibility: visible; }
+  header nav button { margin: 0; padding: .7rem 1rem; text-align: left; }
+  header nav .menu-close { display: block; align-self: flex-end; }
+}

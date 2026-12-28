@@ -11,6 +11,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [page, setPage] = useState("shop");
   const [isAdmin, setIsAdmin] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const logout = useCallback(() => {
     sessionStorage.removeItem("token");
@@ -84,25 +85,23 @@ export default function App() {
   return (
     <>
       <header>
-  <h1>Techkart</h1>
-  <nav>
-    {isAdmin && <button className="plain" onClick={() => setPage("admin")}>
-      Add product
-      </button>}
-    <button className="plain" onClick={() => setPage("shop")}>
-      Products
-      </button>
+  <h1>TechKart</h1>
+  <button className="menu-toggle" aria-label="Open menu" aria-expanded={menuOpen}
+    onClick={() => setMenuOpen(true)}>☰</button>
+
+  {menuOpen && <div className="backdrop" onClick={() => setMenuOpen(false)} />}
+
+  <nav className={menuOpen ? "open" : ""} onClick={() => setMenuOpen(false)}>
+    <button className="menu-close" aria-label="Close menu">✕</button>
+    <button className="plain" onClick={() => setPage("shop")}>Products</button>
     <button className="plain" onClick={() => setPage("cart")}>
       Cart ({Object.values(cart).reduce((a, b) => a + b, 0)})
     </button>
-    <button className="plain" onClick={() => setPage("orders")}>
-      Orders
-    </button>
-    <button className="plain" onClick={() => { logout(); setMessage(""); }}>
-      Log out
-      </button>
+    <button className="plain" onClick={() => setPage("orders")}>Orders</button>
+    {isAdmin && <button className="plain" onClick={() => setPage("admin")}>Add product</button>}
+    <button className="plain" onClick={() => { logout(); setMessage(""); }}>Log out</button>
   </nav>
-  </header>
+</header>
       <p className="message" role="status">{message}</p>
       <main>
         {page === "admin" && isAdmin && (

@@ -10,13 +10,12 @@ export async function api(path, { token, json, form, method } = {}) {
     const detail = data?.detail;
     const message = Array.isArray(detail)
       ? detail.map((d) => `${d.loc.at(-1)}: ${d.msg}`).join(", ")
-      : detail || "Cannot reach the server. Is the API running?";
+      : detail || "The store is waking up. Please wait a minute, then refresh the page.";
     throw Object.assign(new Error(message), { status: res.status });
   }
   return data;
 }
 
-// Works whether the backend fields end in _rupees or still end in _cents.
 export const price = (p) => p.price_rupees ?? p.price_cents;
 export const total = (o) => o.total_rupees ?? o.total_cents;
 export const rupees = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
